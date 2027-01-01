@@ -1,0 +1,252 @@
+<Rive version="1" kind="fragment">
+    <Artboard viewModelId="0:600" viewModelInstanceId="0:601" defaultStateMachineId="0:7" styleId="0:5" width="1600" height="900" clip="true" name="Game" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background">
+            <SolidColor colorValue="FF8FC8B0" name="Color"/>
+        </Fill>
+        <LayoutComponent width="1600" height="900" styleId="0:11" name="Root" id="0:10">
+            <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill" widthUnitsValue="auto" heightUnitsValue="auto" name="Style" id="0:11"/>
+            <ScriptedLayout scriptAssetId="0:80" name="Ride" id="0:20">
+                <FocusData id="0:21"/>
+            </ScriptedLayout>
+        </LayoutComponent>
+        <StateMachine name="State Machine" id="0:7">
+            <StateMachineLayer name="Layer" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12">
+                    <FocusActionTarget targetId="0:20"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="60" name="Idle" id="0:6"/>
+    </Artboard>
+    <ViewModel defaultInstanceId="0:601" name="Net" id="0:600">
+        <ViewModelPropertyString name="room" id="0:610"/>
+        <ViewModelPropertyString name="say" id="0:611"/>
+        <ViewModelPropertyString name="sent" id="0:612"/>
+        <ViewModelPropertyString name="p0" id="0:613"/>
+        <ViewModelPropertyString name="p1" id="0:614"/>
+        <ViewModelPropertyString name="p2" id="0:615"/>
+        <ViewModelPropertyString name="p3" id="0:616"/>
+        <ViewModelPropertyString name="p4" id="0:617"/>
+        <ViewModelPropertyNumber name="clock" id="0:618"/>
+        <ViewModelPropertyBoolean name="host" id="0:619"/>
+        <ViewModelInstance exports="true" name="Default" id="0:601">
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:610"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:611"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:612"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:613"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:614"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:615"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:616"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:617"/>
+            <ViewModelInstanceNumber propertyValue="-9" viewModelPropertyId="0:618"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:619"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <ScriptAsset file="game.as" name="game" id="0:80"/>
+    <FontAsset exportFlags="1" file="fonts/BarlowCondensed-ExtraBoldItalic.ttf" name="Display" id="0:81"/>
+    <FontAsset exportFlags="1" file="fonts/BarlowCondensed-SemiBold.ttf" name="Label" id="0:82"/>
+    <ImageAsset exportFlags="1" file="art/face0.png" name="face0" id="0:200"/>
+    <ImageAsset exportFlags="1" file="art/face1.png" name="face1" id="0:201"/>
+    <ImageAsset exportFlags="1" file="art/face2.png" name="face2" id="0:202"/>
+    <ImageAsset exportFlags="1" file="art/face3.png" name="face3" id="0:203"/>
+    <ImageAsset exportFlags="1" file="art/face4.png" name="face4" id="0:204"/>
+    <ImageAsset exportFlags="1" file="art/bike0.png" name="bike0" id="0:206"/>
+    <ImageAsset exportFlags="1" file="art/bike1.png" name="bike1" id="0:207"/>
+    <ImageAsset exportFlags="1" file="art/bike2.png" name="bike2" id="0:208"/>
+    <ImageAsset exportFlags="1" file="art/bike3.png" name="bike3" id="0:209"/>
+    <ImageAsset exportFlags="1" file="art/bike4.png" name="bike4" id="0:215"/>
+    <ImageAsset exportFlags="1" file="art/bike5.png" name="bike5" id="0:216"/>
+    <ImageAsset exportFlags="1" file="art/time0.png" name="time0" id="0:210"/>
+    <ImageAsset exportFlags="1" file="art/time1.png" name="time1" id="0:211"/>
+    <ImageAsset exportFlags="1" file="art/time2.png" name="time2" id="0:212"/>
+    <ImageAsset exportFlags="1" file="art/place2.png" name="place2" id="0:220"/>
+    <ImageAsset exportFlags="1" file="art/place3.png" name="place3" id="0:224"/>
+    <ImageAsset exportFlags="1" file="art/place4.png" name="place4" id="0:225"/>
+    <ImageAsset exportFlags="1" file="art/place0.png" name="place0" id="0:221"/>
+    <ImageAsset exportFlags="1" file="art/place1.png" name="place1" id="0:222"/>
+    <ImageAsset exportFlags="1" file="art/mode0.png" name="mode0" id="0:213"/>
+    <ImageAsset exportFlags="1" file="art/mode1.png" name="mode1" id="0:214"/>
+    <ImageAsset exportFlags="1" file="art/logo.png" name="logo" id="0:226"/>
+    <AudioAsset exportFlags="1" file="sfx/song00.mp3" name="song00" id="0:120"/>
+    <AudioAsset exportFlags="1" file="sfx/song01.mp3" name="song01" id="0:121"/>
+    <AudioAsset exportFlags="1" file="sfx/song02.mp3" name="song02" id="0:122"/>
+    <AudioAsset exportFlags="1" file="sfx/song10.mp3" name="song10" id="0:123"/>
+    <AudioAsset exportFlags="1" file="sfx/song11.mp3" name="song11" id="0:124"/>
+    <AudioAsset exportFlags="1" file="sfx/song12.mp3" name="song12" id="0:125"/>
+    <AudioAsset exportFlags="1" file="sfx/song20.mp3" name="song20" id="0:126"/>
+    <AudioAsset exportFlags="1" file="sfx/song21.mp3" name="song21" id="0:127"/>
+    <AudioAsset exportFlags="1" file="sfx/song22.mp3" name="song22" id="0:128"/>
+    <AudioAsset exportFlags="1" file="sfx/song30.mp3" name="song30" id="0:129"/>
+    <AudioAsset exportFlags="1" file="sfx/song31.mp3" name="song31" id="0:130"/>
+    <AudioAsset exportFlags="1" file="sfx/song32.mp3" name="song32" id="0:131"/>
+    <AudioAsset exportFlags="1" file="sfx/song40.mp3" name="song40" id="0:240"/>
+    <AudioAsset exportFlags="1" file="sfx/song41.mp3" name="song41" id="0:241"/>
+    <AudioAsset exportFlags="1" file="sfx/song42.mp3" name="song42" id="0:242"/>
+    <AudioAsset exportFlags="1" file="sfx/woods.wav" name="woods" id="0:101"/>
+    <AudioAsset exportFlags="1" file="sfx/rush.wav" name="rush" id="0:102"/>
+    <AudioAsset exportFlags="1" file="sfx/roar.wav" name="roar" id="0:103"/>
+    <AudioAsset exportFlags="1" file="sfx/rain.wav" name="rain" id="0:132"/>
+    <AudioAsset exportFlags="1" file="sfx/snow.wav" name="snow" id="0:133"/>
+    <AudioAsset exportFlags="1" file="sfx/jump.wav" name="jump" id="0:104"/>
+    <AudioAsset exportFlags="1" file="sfx/land.wav" name="land" id="0:105"/>
+    <AudioAsset exportFlags="1" file="sfx/carve.wav" name="carve" id="0:106"/>
+    <AudioAsset exportFlags="1" file="sfx/wipe.wav" name="wipe" id="0:107"/>
+    <AudioAsset exportFlags="1" file="sfx/star.wav" name="star" id="0:108"/>
+    <AudioAsset exportFlags="1" file="sfx/star2.wav" name="star2" id="0:109"/>
+    <AudioAsset exportFlags="1" file="sfx/can.wav" name="can" id="0:110"/>
+    <AudioAsset exportFlags="1" file="sfx/trick.wav" name="trick" id="0:111"/>
+    <AudioAsset exportFlags="1" file="sfx/barrel.wav" name="barrel" id="0:112"/>
+    <AudioAsset exportFlags="1" file="sfx/horn.wav" name="horn" id="0:113"/>
+    <AudioAsset exportFlags="1" file="sfx/win.wav" name="win" id="0:114"/>
+    <AudioAsset exportFlags="1" file="sfx/cheer.wav" name="cheer" id="0:115"/>
+    <AudioAsset exportFlags="1" file="sfx/tick.wav" name="tick" id="0:116"/>
+    <AudioAsset exportFlags="1" file="sfx/select.wav" name="select" id="0:117"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_bike0.mp3" name="v_kai_bike0" id="0:300"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_bike1.mp3" name="v_kai_bike1" id="0:301"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_boost0.mp3" name="v_kai_boost0" id="0:302"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_boost1.mp3" name="v_kai_boost1" id="0:303"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_bump0.mp3" name="v_kai_bump0" id="0:304"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_bump1.mp3" name="v_kai_bump1" id="0:305"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_bump2.mp3" name="v_kai_bump2" id="0:306"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_crash0.mp3" name="v_kai_crash0" id="0:307"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_crash1.mp3" name="v_kai_crash1" id="0:308"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_go0.mp3" name="v_kai_go0" id="0:309"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_go1.mp3" name="v_kai_go1" id="0:310"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_hit0.mp3" name="v_kai_hit0" id="0:311"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_hit1.mp3" name="v_kai_hit1" id="0:312"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_last0.mp3" name="v_kai_last0" id="0:313"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_lose0.mp3" name="v_kai_lose0" id="0:314"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_lost0.mp3" name="v_kai_lost0" id="0:315"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_near0.mp3" name="v_kai_near0" id="0:316"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_pass0.mp3" name="v_kai_pass0" id="0:317"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_pass1.mp3" name="v_kai_pass1" id="0:318"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_pick0.mp3" name="v_kai_pick0" id="0:319"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_pick1.mp3" name="v_kai_pick1" id="0:320"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_trick0.mp3" name="v_kai_trick0" id="0:321"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_trick1.mp3" name="v_kai_trick1" id="0:322"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_trick2.mp3" name="v_kai_trick2" id="0:323"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_up0.mp3" name="v_kai_up0" id="0:324"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_up1.mp3" name="v_kai_up1" id="0:325"/>
+    <AudioAsset exportFlags="1" file="sfx/v_kai_win0.mp3" name="v_kai_win0" id="0:326"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_bike0.mp3" name="v_milo_bike0" id="0:327"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_bike1.mp3" name="v_milo_bike1" id="0:328"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_boost0.mp3" name="v_milo_boost0" id="0:329"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_boost1.mp3" name="v_milo_boost1" id="0:330"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_bump0.mp3" name="v_milo_bump0" id="0:331"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_bump1.mp3" name="v_milo_bump1" id="0:332"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_bump2.mp3" name="v_milo_bump2" id="0:333"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_crash0.mp3" name="v_milo_crash0" id="0:334"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_crash1.mp3" name="v_milo_crash1" id="0:335"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_go0.mp3" name="v_milo_go0" id="0:336"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_go1.mp3" name="v_milo_go1" id="0:337"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_hit0.mp3" name="v_milo_hit0" id="0:338"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_hit1.mp3" name="v_milo_hit1" id="0:339"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_last0.mp3" name="v_milo_last0" id="0:340"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_lose0.mp3" name="v_milo_lose0" id="0:341"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_lost0.mp3" name="v_milo_lost0" id="0:342"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_near0.mp3" name="v_milo_near0" id="0:343"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_pass0.mp3" name="v_milo_pass0" id="0:344"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_pass1.mp3" name="v_milo_pass1" id="0:345"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_pick0.mp3" name="v_milo_pick0" id="0:346"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_pick1.mp3" name="v_milo_pick1" id="0:347"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_trick0.mp3" name="v_milo_trick0" id="0:348"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_trick1.mp3" name="v_milo_trick1" id="0:349"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_trick2.mp3" name="v_milo_trick2" id="0:350"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_up0.mp3" name="v_milo_up0" id="0:351"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_up1.mp3" name="v_milo_up1" id="0:352"/>
+    <AudioAsset exportFlags="1" file="sfx/v_milo_win0.mp3" name="v_milo_win0" id="0:353"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_bike0.mp3" name="v_nyx_bike0" id="0:354"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_bike1.mp3" name="v_nyx_bike1" id="0:355"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_boost0.mp3" name="v_nyx_boost0" id="0:356"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_boost1.mp3" name="v_nyx_boost1" id="0:357"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_bump0.mp3" name="v_nyx_bump0" id="0:358"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_bump1.mp3" name="v_nyx_bump1" id="0:359"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_bump2.mp3" name="v_nyx_bump2" id="0:360"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_crash0.mp3" name="v_nyx_crash0" id="0:361"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_crash1.mp3" name="v_nyx_crash1" id="0:362"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_go0.mp3" name="v_nyx_go0" id="0:363"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_go1.mp3" name="v_nyx_go1" id="0:364"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_hit0.mp3" name="v_nyx_hit0" id="0:365"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_hit1.mp3" name="v_nyx_hit1" id="0:366"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_last0.mp3" name="v_nyx_last0" id="0:367"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_lose0.mp3" name="v_nyx_lose0" id="0:368"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_lost0.mp3" name="v_nyx_lost0" id="0:369"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_near0.mp3" name="v_nyx_near0" id="0:370"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_pass0.mp3" name="v_nyx_pass0" id="0:371"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_pass1.mp3" name="v_nyx_pass1" id="0:372"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_pick0.mp3" name="v_nyx_pick0" id="0:373"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_pick1.mp3" name="v_nyx_pick1" id="0:374"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_trick0.mp3" name="v_nyx_trick0" id="0:375"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_trick1.mp3" name="v_nyx_trick1" id="0:376"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_trick2.mp3" name="v_nyx_trick2" id="0:377"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_up0.mp3" name="v_nyx_up0" id="0:378"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_up1.mp3" name="v_nyx_up1" id="0:379"/>
+    <AudioAsset exportFlags="1" file="sfx/v_nyx_win0.mp3" name="v_nyx_win0" id="0:380"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_bike0.mp3" name="v_ruby_bike0" id="0:381"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_bike1.mp3" name="v_ruby_bike1" id="0:382"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_boost0.mp3" name="v_ruby_boost0" id="0:383"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_boost1.mp3" name="v_ruby_boost1" id="0:384"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_bump0.mp3" name="v_ruby_bump0" id="0:385"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_bump1.mp3" name="v_ruby_bump1" id="0:386"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_bump2.mp3" name="v_ruby_bump2" id="0:387"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_crash0.mp3" name="v_ruby_crash0" id="0:388"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_crash1.mp3" name="v_ruby_crash1" id="0:389"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_go0.mp3" name="v_ruby_go0" id="0:390"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_go1.mp3" name="v_ruby_go1" id="0:391"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_hit0.mp3" name="v_ruby_hit0" id="0:392"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_hit1.mp3" name="v_ruby_hit1" id="0:393"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_last0.mp3" name="v_ruby_last0" id="0:394"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_lose0.mp3" name="v_ruby_lose0" id="0:395"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_lost0.mp3" name="v_ruby_lost0" id="0:396"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_near0.mp3" name="v_ruby_near0" id="0:397"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_pass0.mp3" name="v_ruby_pass0" id="0:398"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_pass1.mp3" name="v_ruby_pass1" id="0:399"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_pick0.mp3" name="v_ruby_pick0" id="0:400"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_pick1.mp3" name="v_ruby_pick1" id="0:401"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_trick0.mp3" name="v_ruby_trick0" id="0:402"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_trick1.mp3" name="v_ruby_trick1" id="0:403"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_trick2.mp3" name="v_ruby_trick2" id="0:404"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_up0.mp3" name="v_ruby_up0" id="0:405"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_up1.mp3" name="v_ruby_up1" id="0:406"/>
+    <AudioAsset exportFlags="1" file="sfx/v_ruby_win0.mp3" name="v_ruby_win0" id="0:407"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_bike0.mp3" name="v_skye_bike0" id="0:408"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_bike1.mp3" name="v_skye_bike1" id="0:409"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_boost0.mp3" name="v_skye_boost0" id="0:410"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_boost1.mp3" name="v_skye_boost1" id="0:411"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_bump0.mp3" name="v_skye_bump0" id="0:412"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_bump1.mp3" name="v_skye_bump1" id="0:413"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_bump2.mp3" name="v_skye_bump2" id="0:414"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_crash0.mp3" name="v_skye_crash0" id="0:415"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_crash1.mp3" name="v_skye_crash1" id="0:416"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_go0.mp3" name="v_skye_go0" id="0:417"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_go1.mp3" name="v_skye_go1" id="0:418"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_hit0.mp3" name="v_skye_hit0" id="0:419"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_hit1.mp3" name="v_skye_hit1" id="0:420"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_last0.mp3" name="v_skye_last0" id="0:421"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_lose0.mp3" name="v_skye_lose0" id="0:422"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_lost0.mp3" name="v_skye_lost0" id="0:423"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_near0.mp3" name="v_skye_near0" id="0:424"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_pass0.mp3" name="v_skye_pass0" id="0:425"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_pass1.mp3" name="v_skye_pass1" id="0:426"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_pick0.mp3" name="v_skye_pick0" id="0:427"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_pick1.mp3" name="v_skye_pick1" id="0:428"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_trick0.mp3" name="v_skye_trick0" id="0:429"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_trick1.mp3" name="v_skye_trick1" id="0:430"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_trick2.mp3" name="v_skye_trick2" id="0:431"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_up0.mp3" name="v_skye_up0" id="0:432"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_up1.mp3" name="v_skye_up1" id="0:433"/>
+    <AudioAsset exportFlags="1" file="sfx/v_skye_win0.mp3" name="v_skye_win0" id="0:434"/>
+    <BlobAsset exportFlags="1" file="models/rider0.bin" name="rider0" id="0:140"/>
+    <BlobAsset exportFlags="1" file="models/rider1.bin" name="rider1" id="0:902"/>
+    <BlobAsset exportFlags="1" file="models/rider2.bin" name="rider2" id="0:903"/>
+    <BlobAsset exportFlags="1" file="models/rider3.bin" name="rider3" id="0:905"/>
+    <BlobAsset exportFlags="1" file="models/rider4.bin" name="rider4" id="0:906"/>
+    <BlobAsset exportFlags="1" file="models/range.bin" name="range" id="0:901"/>
+    <BlobAsset exportFlags="1" file="models/gorge.bin" name="gorge" id="0:904"/>
+</Rive>

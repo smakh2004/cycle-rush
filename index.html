@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Cycle Rush Online</title>
+<meta name="description" content="Arcade bike racing for five. Get into a room, land tricks, sprint for the line. Bots take the empty saddles.">
+<meta property="og:title" content="Cycle Rush Online">
+<meta property="og:description" content="Arcade bike racing for five. Bots take the empty saddles.">
+<meta property="og:image" content="https://smakh2004.github.io/cycle-rush/img/cover.jpeg">
+<meta name="theme-color" content="#1B1842">
+<link rel="icon" href="img/face2.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+
+<div id="load">
+  <img src="img/logo.png" alt="Cycle Rush" width="496" height="322">
+  <div class="bar"><i id="bar"></i></div>
+  <p id="loadText">Loading</p>
+</div>
+
+<section id="lobby" hidden aria-live="polite">
+  <div class="panel">
+    <header>
+      <div><small>YOU ARE IN</small><h1 id="roomName">ROOM</h1></div>
+      <div class="clock"><small>STARTS IN</small><b id="count">--</b></div>
+    </header>
+    <div class="road"><img id="roadPic" alt=""><div><strong id="roadName"></strong><span id="roadSky"></span></div></div>
+    <ol id="seats"></ol>
+    <p id="note"></p>
+    <footer><button id="leave">LEAVE</button></footer>
+  </div>
+</section>
+
+<div id="toast" hidden role="status"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

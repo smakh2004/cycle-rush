@@ -1,0 +1,4 @@
+game/build/
+.firebase/
+*.log
+node_modules/

@@ -1,0 +1,10 @@
+name: cycle-rush-online
+workspace: 1496256
+main: "Game"
+scripting: wasm
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+exclude:
+  - tools/**
+  - store/**
