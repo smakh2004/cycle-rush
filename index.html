@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Cycle Rush Online</title>
-<meta name="description" content="Arcade bike racing for five. Get into a room, land tricks, sprint for the line. Bots take the empty saddles.">
+<meta name="description" content="Arcade bike racing for five. Make a room, land tricks, sprint for the line.">
 <meta property="og:title" content="Cycle Rush Online">
-<meta property="og:description" content="Arcade bike racing for five. Bots take the empty saddles.">
+<meta property="og:description" content="Arcade bike racing for five. Make a room or take on the bots.">
 <meta property="og:image" content="https://smakh2004.github.io/cycle-rush/img/cover.jpeg">
 <meta name="theme-color" content="#1B1842">
 <link rel="icon" href="img/face2.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="game" tabindex="0"></canvas>
@@ -21,20 +21,43 @@
   <p id="loadText">Loading</p>
 </div>
 
-<section id="lobby" hidden aria-live="polite">
+<form id="hello" hidden autocomplete="off">
   <div class="panel">
-    <header>
-      <div><small>YOU ARE IN</small><h1 id="roomName">ROOM</h1></div>
-      <div class="clock"><small>STARTS IN</small><b id="count">--</b></div>
-    </header>
-    <div class="road"><img id="roadPic" alt=""><div><strong id="roadName"></strong><span id="roadSky"></span></div></div>
-    <ol id="seats"></ol>
-    <p id="note"></p>
-    <footer><button id="leave">LEAVE</button></footer>
+    <label for="name">WHAT IS YOUR NAME?</label>
+    <input id="name" maxlength="12" spellcheck="false" autocapitalize="characters" enterkeyhint="go" placeholder="YOUR NAME">
+    <p id="hint">Letters and numbers, up to 12. The others see it in the race.</p>
+    <button>START</button>
+  </div>
+</form>
+
+<section id="lobby" hidden>
+  <div class="panel list" id="viewRooms">
+    <header><h1>ROOMS</h1></header>
+    <div class="two">
+      <button id="make" class="hot">CREATE A ROOM<small>Friends join, you start</small></button>
+      <button id="bots">PLAY AGAINST BOTS<small>Right away, no waiting</small></button>
+    </div>
+    <ul id="open" aria-live="polite"></ul>
+    <footer><button id="back">BACK</button></footer>
+  </div>
+  <div class="panel room" id="viewRoom" hidden>
+    <header><h1 id="roomName">ROOM</h1><b id="count"></b></header>
+    <div class="cols">
+      <div class="road">
+        <h2 id="roadHead">CHOOSE YOUR ROAD</h2>
+        <div id="places"></div><div id="spots" class="row"></div><div id="skies" class="row"></div>
+      </div>
+      <div>
+        <ol id="seats"></ol>
+        <label id="fill"><input type="checkbox" id="withBots"><i></i><span>Bots in the free seats</span></label>
+      </div>
+    </div>
+    <p id="note" role="status"></p>
+    <footer><button id="start" class="hot">START</button><button id="leave">LEAVE</button></footer>
   </div>
 </section>
 
 <div id="toast" hidden role="status"></div>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=4"></script>
 </body>
 </html>

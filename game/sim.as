@@ -132,7 +132,7 @@ export function demo(w: World): void {
 export function start(w: World): void {
     w.mode = READY; w.mt = 0; w.clock = 0; w.paused = false;
     w.race = w.pickM == 0;
-    w.n = w.live ? 5 : (w.race ? 1 + w.rivals : 1);
+    w.n = w.live ? w.n : (w.race ? 1 + w.rivals : 1);
     w.score = 0; w.tricks = 0; w.falls = 0; w.tubeBest = 0; w.bestSpin = 0;
     w.popT = 9; w.fx.clear();
     for (let k = 0; k < w.items.length; k++) w.items[k].gone = 0;

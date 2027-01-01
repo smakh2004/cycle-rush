@@ -398,7 +398,7 @@ export class Hud {
         this.shade(0.86);
         if (this.hand > 0) { this.titleHand(); return; }
         this.logo(x - 24 * k, 26 * k, 720 * k, 450 * k, this.show);
-        this.text("Five riders to a room. Bots take the empty saddles.", x, b + 520 * k, 23 * k, WHITE, 0, false);
+        this.text("Make a room for five, or take on the bots.", x, b + 520 * k, 23 * k, WHITE, 0, false);
         this.main_("RIDE", 49 * k, b + 550 * k, 200 * k, 74 * k, A_NEXT);
         if (this.touch) this.ways(x, b + 690 * k, 41 * k); else this.keys(x, b + 690 * k, 27.5 * k);
     }
@@ -464,8 +464,8 @@ export class Hud {
             for (let i = 0; i < 5; i++) { let o = ORDER[i]; this.tile(PLACES[o], "place" + o.toString(), x - 9 * k + <f32>i * 138 * k - this.late(i + 2) * k, b + 670 * k, 152 * k, 138 * k, 32 * k, 20.5 * k, o == w.place, A_PICK + 4 + o); }
         }
         let y = b + 826 * k;
-        let W0: f32 = m == BIKE ? 250 : 186, X = x + (W0 - 186) * k;
-        this.main_(m == BIKE ? "FIND A ROOM" : "NEXT", x - 8 * k, y, W0 * k, 72 * k, A_NEXT);
+        let W0: f32 = 186, X = x + (W0 - 186) * k;
+        this.main_("NEXT", x - 8 * k, y, W0 * k, 72 * k, A_NEXT);
         this.small_("<", X + 176 * k, y + 10 * k, 68 * k, 52 * k, A_LEFT);
         this.small_(">", X + 248 * k, y + 10 * k, 68 * k, 52 * k, A_RIGHT);
         this.small_("BACK", X + 320 * k, y + 10 * k, 112 * k, 52 * k, A_BACK);
@@ -501,6 +501,17 @@ export class Hud {
             this.chip(x, y, aw + cw + 58 * k, h); end = x + aw + cw + 68 * k;
             this.push(x + 23 * k, y + 25 * k, 0, s); this.text(a, 0, 0, 38 * k, HOT); this.pop();
             this.text(c, x + 36 * k + aw, y + 27 * k, 23 * k, WHITE);
+        }
+        // who is in the race, in their order on the road
+        if (w.live) {
+            let z = this.hand > 0 ? k * 1.2 : k, W: f32 = 0, top = y + h + 12 * k, g = 31 * z;
+            for (let j = 0; j < w.n; j++) W = Mathf.max(W, this.wide(w.ps[j].name, 21 * z, true));
+            W += 54 * z;
+            for (let j = 0; j < w.n; j++) {
+                let o = w.ps[j], yy = top + <f32>(o.place - 1) * g, me = j == 0;
+                this.slab(x, yy, W, 28 * z, me ? HOT : 0xC81B1842);
+                this.text(o.place.toString(), x + 19 * z, yy + 14 * z, 21 * z, me ? INK : HOT, 0.5); this.text(o.name, x + 36 * z, yy + 14 * z, 21 * z, me ? INK : WHITE);
+            }
         }
         // the lap, the clock and the stars
         {
@@ -628,7 +639,7 @@ export class Hud {
     private chooseHand(w: World, head: string, line: string, dt: f32): void {
         let k = this.k, m = w.mode, tall = this.hand == 1, x = this.pt(26, 64), W = tall ? this.w - 2 * x : 690 * k, gap = this.pt(16, 11), race = w.pickM == 0;
         let H = this.pt(94, 78), y = this.h - H - this.pt(38, 22), e = 8 * k;
-        this.small_("BACK", x, y, 158 * k, H, A_BACK); this.main_(m == BIKE ? "FIND A ROOM" : "NEXT", x + 172 * k, y, (tall ? W : 480 * k) - 172 * k, H, A_NEXT);
+        this.small_("BACK", x, y, 158 * k, H, A_BACK); this.main_("NEXT", x + 172 * k, y, (tall ? W : 480 * k) - 172 * k, H, A_NEXT);
         // tiles side by side, n to a row
         let row = (z: Hud, y: f32, n: i32, i: i32, h: f32, foot: f32, size: f32, name: string, art: string, on: bool, act: i32): void => {
             let g = 7 * k, c = (W + h * LEAN * 0.8 * <f32>(n - 1) / <f32>n) / <f32>n; z.tile(name, art, x + <f32>i * (W - c) / Mathf.max(1, <f32>(n - 1)) - z.late(i) * k, y, c - g, h, foot * k, size * k, on, act);
@@ -746,7 +757,7 @@ export class Hud {
         for (let j = w.n - 1; j > 0; j--) {
             let p = w.ps[j];
             let d = p.prog - w.me.prog;
-            if (d < 1.5 || d > 170) continue;
+            if (d < (w.live ? 0.3 : 1.5) as f32 || d > 170) continue;
             spotOf(w, p, 2.25 + Mathf.min(2, d * 0.03));
             if (!g.project(w.px, w.py, w.pz)) continue;
             let x = g.clip[0] * this.w, y = g.clip[1] * this.h;

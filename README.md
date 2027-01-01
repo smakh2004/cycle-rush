@@ -2,8 +2,12 @@
 
 Arcade bike racing for five, in the browser. Made in [Rive](https://rive.app) (AnimaScript and WGSL), with rooms on Firebase.
 
-Every room has five seats. Room 1 fills first; when it is full, or already racing, the next one opens. Empty seats are
-taken by bots, so there is always a race, alone or together.
+Write your name, pick a rider and a bike, then:
+
+- **Create a room**: everybody sees it in the list. Choose the map, the hour and the weather, and start whenever you like,
+  from two riders up to five. Bots can take the free seats if you switch them on.
+- **Join** a room from the list. Whoever has been in it longest starts the race.
+- **Play against bots**: right away, without waiting for anyone.
 
 ## Play it from GitHub Pages
 

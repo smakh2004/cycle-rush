@@ -1,8 +1,8 @@
-// The others in the room. The page around the game (web/net.js) talks to Firebase; this file only reads and writes the
+// The others in the room. The page around the game (net.js) talks to Firebase; this file only reads and writes the
 // properties of the view model "Net": what the page sets is `room`, `clock`, `host` and `p0`..`p4`; what the game sets
 // is `say` (what has been asked for) and `sent` (where our own bike, and the bots if we look after them, are).
 //
-//   room   "race;place;hour;sky;my seat;auto|rider,bike,who,name|..." five seats; who: 1 a person, 2 a bot
+//   room   "race;place;hour;sky;my seat;auto|rider,bike,who,name|..." five seats; who: 1 a person, 2 a bot, 3 nobody
 //   clock  seconds since GO, negative before it, the same for everybody
 //   pN     the last word from seat N, pack() below
 import { Context } from "rive/host";
@@ -21,6 +21,7 @@ export class Net {
     seat: Array<PropertyString?> = [null, null, null, null, null];
     heard: Array<string> = ["", "", "", "", ""];
     had: string = ""; race: string = ""; // the whole of `room` as last read, and the race it was about
+    begun: bool = false; // false from the call to a new race until the curtain is shut: what we ride till then is the old one
     said: i32 = 0; logs: i32 = 0; due: f32 = 0;
 
     load(c: Context): void {
@@ -43,7 +44,7 @@ export class Net {
         this.had = v;
         if (v == "") { this.race = ""; return false; }
         let race = v.split(";")[0];
-        if (race != this.race) { this.race = race; return true; }
+        if (race != this.race) { this.race = race; this.begun = false; return true; }
         if (w.live) this.seats(w, false);
         return false;
     }
@@ -51,7 +52,7 @@ export class Net {
     begin(w: World): void {
         let a = this.had.split("|")[0].split(";");
         if (a.length < 6) return;
-        w.live = true; w.pickM = 0;
+        w.live = true; w.pickM = 0; this.begun = true;
         w.place = I32.parseInt(a[1]); w.spot = I32.parseInt(a[2]); w.sky = I32.parseInt(a[3]); w.auto = a[5] == "1";
         for (let k = 0; k < 5; k++) this.heard[k] = "";
         this.seats(w, true);
@@ -60,18 +61,20 @@ export class Net {
     private seats(w: World, fresh: bool): void {
         let a = this.had.split("|"), mine = I32.parseInt(a[0].split(";")[4]), n = 1;
         for (let k = 0; k < 5; k++) {
-            if (a.length < k + 2) return;
-            let b = a[k + 1].split(","), p = w.ps[k == mine ? 0 : n]; if (k != mine) n++;
-            if (b.length < 4) continue;
+            if (a.length < k + 2) break;
+            let b = a[k + 1].split(","), none = b.length < 4 || b[2] == "3" && k != mine;
+            if (none) continue;
+            let p = w.ps[k == mine ? 0 : n]; if (k != mine) n++;
             let who = k == mine ? 0 : I32.parseInt(b[2]);
             p.seat = k; p.name = b[3];
             if (fresh) { p.def = I32.parseInt(b[0]); p.bike = I32.parseInt(b[1]); p.nT = -99; }
             else if (who == 2 && p.who == 1) { let u = p.u - mid(p.way, p.s); p.aiU = u; p.aiG = u; p.aiL = u; p.aiV = 0; p.aiT = 0; p.aiN = 0; } // somebody has left: a bot rides on
             p.who = who;
         }
+        w.n = n;
     }
     hear(w: World): void {
-        for (let k = 1; k < 5; k++) {
+        for (let k = 1; k < w.n; k++) {
             let p = w.ps[k], s = this.seat[p.seat];
             if (s == null || w.owned(p)) continue;
             let v = s.value;
@@ -82,12 +85,12 @@ export class Net {
     tell(w: World, dt: f32): void {
         this.due -= dt;
         let o = this.sent;
-        if (o == null || this.due > 0) return;
+        if (o == null || !this.begun || this.due > 0) return;
         this.due = this.due < -EVERY ? EVERY : this.due + EVERY;
         let s = "";
-        for (let k = 0; k < 5; k++) { let p = w.ps[k]; if (w.owned(p)) s += (s == "" ? "" : ";") + p.seat.toString() + "=" + pack(w, p); }
+        for (let k = 0; k < w.n; k++) { let p = w.ps[k]; if (w.owned(p)) s += (s == "" ? "" : ";") + p.seat.toString() + "=" + pack(w, p); }
         o.value = s;
-        if (w.auto && this.logs++ % 5 == 0) { let t = "ROOM " + w.mode.toString() + " " + w.netT.toString() + (w.host ? " host" : ""); for (let k = 0; k < 5; k++) for (let j = 0; j < 5; j++) { let p = w.ps[j]; if (p.seat == k) t += " | " + p.name + (w.owned(p) ? "* " : " ") + p.prog.toString() + " " + p.u.toString() + " #" + p.place.toString() + (p.fall > 0 ? " down" : "") + (p.air ? " air" : "") + (p.done ? " done " + p.doneT.toString() : ""); } console.log(t); }
+        if (w.auto && this.logs++ % 5 == 0) { let t = "ROOM " + w.mode.toString() + " " + w.netT.toString() + (w.host ? " host" : ""); for (let k = 0; k < 5; k++) for (let j = 0; j < w.n; j++) { let p = w.ps[j]; if (p.seat == k) t += " | " + p.name + (w.owned(p) ? "* " : " ") + p.prog.toString() + " " + p.u.toString() + " #" + p.place.toString() + (p.fall > 0 ? " down" : "") + (p.air ? " air" : "") + (p.done ? " done " + p.doneT.toString() : ""); } console.log(t); }
     }
 }
 
