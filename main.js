@@ -1,4 +1,4 @@
-import { Room, Alone, rooms, SEATS, LEAD, sitting, leader, now } from "./net.js?v=3";
+import { Room, Alone, rooms, SEATS, LEAD, sitting, leader, now, quality } from "./net.js?v=4";
 
 const $ = id => document.getElementById(id), canvas = $("game"), arg = new URLSearchParams(location.search);
 const ORDER = [1, 0, 2, 3, 4], PLACES = ["PALM BAY", "VIA LIMONE", "CITY", "EAGLE PASS", "CROSSWAYS"], HOURS = [[0, "MORNING"], [-1, "DAY"], [2, "NIGHT"]], SKIES = ["CLEAR", "RAIN", "SNOW"];
@@ -6,7 +6,7 @@ const RIDERS = ["RUBY", "KAI", "NYX", "MILO", "SKYE"];
 const auto = location.hostname === "localhost" && arg.has("auto"); // for checks: the game rides by itself
 
 // phase: menu (the game's own pages), rooms (the list), room (waiting in one), race
-let vm = null, room = null, phase = "menu", asked = 0, cast = null, sent = "", timer = 0, me = { rider: 0, bike: 0 }, unlist = null, busy = false;
+let game = null, vm = null, room = null, phase = "menu", asked = 0, cast = null, sent = "", timer = 0, me = { rider: 0, bike: 0 }, unlist = null, busy = false;
 let road = { place: 1, spot: 0, sky: 0, bots: 0 }; // as last chosen
 const put = (k, v) => { const p = vm.string(k); if (p.value !== v) p.value = v; };
 
@@ -35,7 +35,7 @@ function toast(t) { const e = $("toast"); e.textContent = t; e.hidden = false; c
 function show(p) {
   phase = p; $("lobby").hidden = p !== "rooms" && p !== "room"; $("viewRooms").hidden = p !== "rooms"; $("viewRoom").hidden = p !== "room";
   if (p !== "rooms" && unlist) { unlist(); unlist = null; }
-  if (p === "menu" || p === "race") canvas.focus();
+  if (p === "menu" || p === "race") canvas.focus(); else letGo();
 }
 const hourName = h => HOURS.find(x => x[0] === h)?.[1] || "", wait = (p, ms = 12000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("no answer")), ms))]);
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -143,20 +143,47 @@ function frame() {
   const s = vm.string("sent").value;
   if (s && s !== sent) { sent = s; room.tell(s); }
 }
+// ---- the line, while playing with others: say so when it is weak, and whose it is
+let bad = "", since = 0;
+function watch() {
+  const online = room && !room.solo, q = online ? quality() : "good", friend = online && q === "good" && phase === "race" ? room.faint() : "";
+  const say = q === "lost" ? "NO INTERNET|Trying to reach your room again" : q === "weak" ? "WEAK INTERNET|Others may jump. Check your Wi‑Fi" : friend ? friend + " HAS WEAK INTERNET|Their bike may jump" : "";
+  // a single hiccup is not worth a word, and the word stays long enough to be read
+  const t = performance.now(), kind = say.split("|")[0];
+  if (kind === bad) { since = t; return; }
+  if (online && t - since < (bad && !kind ? 2500 : 1000)) return;
+  since = t; bad = kind; $("line").hidden = !say;
+  if (say) { const [a, b] = say.split("|"); $("line").querySelector("b").textContent = a; $("line").querySelector("span").textContent = b; $("line").className = q === "lost" ? "lost" : ""; }
+}
+setInterval(watch, 250);
+
 // ---- keys
-// They belong to the name and to the rooms while those are open, and to the game the rest of the time.
-// Rive stops listening for good once the canvas has lost the focus to a button of the page, so it is not told.
+// They belong to the name and to the rooms while those are open, and to the game all the rest of the time.
+// Rive hears keys only while something inside it has a focus of its own, and lets go of that when a button of the page is
+// clicked, on Tab, or when the page was opened behind another window: then the bike rides on and nobody steers it. So no key
+// is left to chance here: each is caught on its way, the game is given its focus back if need be, and the key is handed over.
 const ours = () => !$("lobby").hidden || !hello.hidden, held = new Map();
 addEventListener("blur", e => { if (e.target === canvas) e.stopImmediatePropagation(); }, true);
-const release = k => { const e = held.get(k); if (e) { held.delete(k); canvas.dispatchEvent(new KeyboardEvent("keyup", e)); } };
+function listen() {
+  const k = game?._keyboardInteractions, sm = k?.mainSm; if (!sm) return; // the runtime is pinned to one version, see load()
+  if (!sm.focusState().hasFocus) sm.focusNext();
+  k.focusDomainReleased = false; k.canvasHasFocus = true; k.setFocusSessionState("riveFocused");
+}
+const hand = (type, e) => canvas.dispatchEvent(new KeyboardEvent(type, { key: e.key, code: e.code, keyCode: e.keyCode, location: e.location, repeat: e.repeat, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey }));
+const release = k => { const e = held.get(k); if (e) { held.delete(k); hand("keyup", e); } };
+const letGo = () => [...held.keys()].forEach(release);
 addEventListener("keydown", e => {
   if (!e.isTrusted) return;
-  if (ours()) { e.stopImmediatePropagation(); return; }
-  if (e.target !== canvas) canvas.focus(); else held.set(e.code, { key: e.key, code: e.code, keyCode: e.keyCode, location: e.location });
+  e.stopImmediatePropagation();
+  if (ours() || !game || e.isComposing) return;
+  if (e.key === "Tab") { e.preventDefault(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || /^F\d/.test(e.key)) return; // the browser's own
+  e.preventDefault(); if (document.activeElement !== canvas) canvas.focus();
+  listen(); held.set(e.code, { key: e.key, code: e.code, keyCode: e.keyCode, location: e.location }); hand("keydown", e);
 }, true);
-// a key pressed in the game and let go over a panel, or in another window, is let go in the game too
-addEventListener("keyup", e => { if (!e.isTrusted) return; if (e.target === canvas && !ours()) held.delete(e.code); else { e.stopImmediatePropagation(); release(e.code); } }, true);
-addEventListener("blur", e => { if (e.target === window) [...held.keys()].forEach(release); });
+addEventListener("keyup", e => { if (!e.isTrusted) return; e.stopImmediatePropagation(); release(e.code); }, true);
+addEventListener("blur", e => { if (e.target === window) letGo(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) letGo(); });
 
 // ---- loading
 // Rive draws on a thread of its own where the page may have one (that takes two headers, which GitHub Pages does not send)
@@ -174,7 +201,7 @@ async function load() {
   if (!r.ok) throw new Error("game file " + r.status);
   const buffer = await unpack(r);
   $("loadText").textContent = "Almost there";
-  const game = new rive.Rive({
+  game = new rive.Rive({
     buffer, canvas, artboard: "Game", stateMachine: "State Machine", autoplay: true, autoBind: true, enableGPUCanvas: true,
     layout: new rive.Layout({ fit: rive.Fit.Layout }),
     onLoad: () => {
@@ -186,4 +213,9 @@ async function load() {
   });
 }
 function fail(e) { console.error(e); $("loadText").textContent = "The game could not be loaded. Reload the page to try again."; }
+// a browser may keep an older page for a while: two different versions in one room would not do
+const VERSION = 7;
+fetch("version.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
+  if (+t > VERSION && sessionStorage.getItem("renewed") !== t.trim()) { sessionStorage.setItem("renewed", t.trim()); location.replace(location.pathname + "?v=" + t.trim()); }
+}).catch(() => {});
 load().catch(fail);

@@ -26,6 +26,16 @@ sign().catch(() => {}); // while the game is loading, so that the rooms are ther
 let skew = 0, online = false, back = [];
 onValue(ref(db, ".info/serverTimeOffset"), s => { skew = s.val() || 0; });
 onValue(ref(db, ".info/connected"), s => { const was = online; online = s.val() === true; if (online && !was) back.forEach(f => f()); });
+// how the line is: each word we send is answered by the server, and the time that takes tells
+const SLOW = 450, STUCK = 1200; // ms; an ordinary line takes 50 to 250
+const line = { waits: new Set(), took: [] };
+function sent(p) { const w = { t: performance.now() }; line.waits.add(w); const end = () => { if (!line.waits.has(w)) return; for (const o of line.waits) if (o.t <= w.t) line.waits.delete(o); line.took.push(performance.now() - w.t); if (line.took.length > 15) line.took.shift(); }; p.then(end, end); }
+export function quality() {
+  let oldest = 0; for (const w of line.waits) oldest = Math.max(oldest, performance.now() - w.t);
+  if (navigator.onLine === false || !online || oldest > 4000) return "lost";
+  const mid = [...line.took].sort((a, b) => a - b)[line.took.length >> 1] || 0;
+  return oldest > STUCK || mid > SLOW ? "weak" : "good";
+}
 export const now = () => Date.now() + skew;
 
 const ok = p => p.then(() => true, () => false);
@@ -93,7 +103,7 @@ export class Room {
   choose(what) { update(ref(db, "rooms/" + this.name), what).catch(() => {}); }
   start() { set(ref(db, `rooms/${this.name}/at`), now() + START).catch(() => {}); }
   // off: from here on this race is what counts, whatever becomes of the room meanwhile
-  ride() { this.go = { race: this.data.race, at: this.data.at }; this.heard = {}; this.me.on = this.go.race; update(this.mine, { on: this.go.race }).catch(() => {}); }
+  ride() { this.go = { race: this.data.race, at: this.data.at }; line.waits.clear(); line.took = []; this.heard = {}; this.me.on = this.go.race; update(this.mine, { on: this.go.race }).catch(() => {}); }
   // back from the race into the waiting room
   async rest() {
     this.go = null; this.me.on = ""; await ok(update(this.mine, { on: "" })); this.open();
@@ -107,12 +117,18 @@ export class Room {
     for (const s of sitting(this.data)) if (s === this.seat || (racing ? performance.now() - (this.heard[s] || -1e9) < 2500 : this.cast?.includes(s))) return s === this.seat;
     return true;
   }
+  // who of the others has not been heard for a while, though our own line is fine
+  faint() {
+    if (!this.go || now() - this.go.at < 4000) return "";
+    const s = (this.cast || []).find(s => s !== this.seat && this.data.slots?.[s]?.on === this.go.race && performance.now() - (this.heard[s] || 0) > 1500);
+    return s ? this.data.slots[s].name : "";
+  }
   tell(words) {
     if (!online || !this.mine || !this.go) return;
     const s = this.data.slots || {};
     for (const w of words.split(";")) {
       const i = w.indexOf("="), k = "s" + w.slice(0, i);
-      if (k === this.seat || !s[k] || !s[k].on) set(ref(db, `live/${this.name}/${k}`), this.go.race + "|" + w.slice(i + 1)).catch(() => {});
+      if (k === this.seat || !s[k] || !s[k].on) sent(set(ref(db, `live/${this.name}/${k}`), this.go.race + "|" + w.slice(i + 1)));
     }
   }
   async leave() {

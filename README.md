@@ -26,6 +26,7 @@ On a phone: hold to pedal, slide to steer, flick up to hop, tap twice to sprint,
 |---|---|
 | `index.html`, `style.css`, `main.js` | the page: loading, the waiting room, talking to the game |
 | `net.js` | rooms, seats and live positions in the Firebase Realtime Database |
+| `version.txt` | raised with every update (and `VERSION` in `main.js`), so that an old page renews itself |
 | `config.js` | which Firebase project; these values are public by design, the rules decide what is allowed |
 | `cycle-rush-online.riv.gz` | the built game |
 | `game/` | its source; `net.as` is the network part |
