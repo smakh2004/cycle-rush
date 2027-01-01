@@ -143,8 +143,20 @@ function frame() {
   const s = vm.string("sent").value;
   if (s && s !== sent) { sent = s; room.tell(s); }
 }
-// keys belong to the name and to the waiting room while they are open
-for (const t of ["keydown", "keyup", "keypress"]) addEventListener(t, e => { if (!$("lobby").hidden || !hello.hidden) e.stopImmediatePropagation(); }, true);
+// ---- keys
+// They belong to the name and to the rooms while those are open, and to the game the rest of the time.
+// Rive stops listening for good once the canvas has lost the focus to a button of the page, so it is not told.
+const ours = () => !$("lobby").hidden || !hello.hidden, held = new Map();
+addEventListener("blur", e => { if (e.target === canvas) e.stopImmediatePropagation(); }, true);
+const release = k => { const e = held.get(k); if (e) { held.delete(k); canvas.dispatchEvent(new KeyboardEvent("keyup", e)); } };
+addEventListener("keydown", e => {
+  if (!e.isTrusted) return;
+  if (ours()) { e.stopImmediatePropagation(); return; }
+  if (e.target !== canvas) canvas.focus(); else held.set(e.code, { key: e.key, code: e.code, keyCode: e.keyCode, location: e.location });
+}, true);
+// a key pressed in the game and let go over a panel, or in another window, is let go in the game too
+addEventListener("keyup", e => { if (!e.isTrusted) return; if (e.target === canvas && !ours()) held.delete(e.code); else { e.stopImmediatePropagation(); release(e.code); } }, true);
+addEventListener("blur", e => { if (e.target === window) [...held.keys()].forEach(release); });
 
 // ---- loading
 // Rive draws on a thread of its own where the page may have one (that takes two headers, which GitHub Pages does not send)
